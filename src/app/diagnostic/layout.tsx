@@ -2,15 +2,14 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Logo } from "@/components/logo";
-import { getCurrentUser } from "@/server/dal/session";
 
 // Rendu dynamique : CSP à nonce et réponses personnelles jamais pré-rendues.
 export const instant = false;
 
 export default async function DiagnosticLayout({ children }: LayoutProps<"/diagnostic">) {
   await connection();
-  const user = await getCurrentUser();
-  const exit = user ? "/tableau-de-bord" : "/";
+  // À ce stade, la personne n'a en principe pas encore de compte : quitter ramène toujours à l'accueil.
+  const exit = "/";
 
   return (
     <div className="flex min-h-dvh flex-col bg-[radial-gradient(60rem_30rem_at_50%_-10%,var(--primary-soft),transparent)]">
